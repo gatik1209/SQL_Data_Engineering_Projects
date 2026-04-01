@@ -2,7 +2,7 @@
 
 An end-to-end data engineering pipeline that transforms raw CSV files from Google Cloud Storage into a normalized star schema data warehouse, then builds analytical data marts.
 
-![Data Pipeline Architecture](Projects/2_Data_Pipeline/Images/1_2_Project2_Data_Pipeline.png)
+![Data Pipeline Architecture](Images/1_2_Project2_Data_Pipeline.png)
 
 ---
 
@@ -61,7 +61,7 @@ Raw job posting data arrives as flat CSV files in Google Cloud Storage—not str
 ## 🏗️ Pipeline Architecture
 
 
-![Data Pipeline Architecture](../../Resources/images/1_2_Project2_Data_Pipeline.png)
+![Data Pipeline Architecture](Images/1_2_Project2_Data_Pipeline.png)
 
 The pipeline transforms job posting CSVs from Google Cloud Storage into a normalized star schema data warehouse, then builds specialized analytical data marts. BI tools (Excel, Power BI, Tableau, Python) consume from both the warehouse and marts.
 
@@ -69,7 +69,7 @@ The pipeline transforms job posting CSVs from Google Cloud Storage into a normal
 
 The data warehouse implements a star schema with `company_dim`, `skills_dim`, `job_postings_fact`, and `skills_job_dim` tables.
 
-![Data Warehouse Schema](Projects/2_Data_Pipeline/Images/1_2_Data_Warehouse.png)
+![Data Warehouse Schema](Images/1_2_Data_Warehouse.png)
 
 - **SQL Files:**
   - [`01_create_tables_dw.sql`](./01_create_tables_dw.sql) – Defines star schema with 4 core tables
@@ -81,7 +81,7 @@ The data warehouse implements a star schema with `company_dim`, `skills_dim`, `j
 
 Denormalized table with all dimensions for ad-hoc queries.
 
-![Flat Mart Schema](Projects/2_Data_Pipeline/Images/1_2_Flat_Mart.png)
+![Flat Mart Schema](Images/1_2_Flat_Mart.png)
 
 - **SQL File:** [`03_create_flat_mart.sql`](./03_create_flat_mart.sql) – Builds denormalized table with all dimensions joined
 - **Purpose:** Denormalized table for quick ad-hoc queries
@@ -91,7 +91,7 @@ Denormalized table with all dimensions for ad-hoc queries.
 
 Time-series skill demand analysis with additive measures.
 
-![Skills Mart Schema](Projects/2_Data_Pipeline/Images/1_2_Skills_Mart.png)
+![Skills Mart Schema](Images/1_2_Skills_Mart.png)
 
 - **SQL File:** [`04_create_skills_mart.sql`](./04_create_skills_mart.sql) – Builds time-series skill demand mart
 - **Purpose:** Time-series analysis of skill demand over time with additive measures
@@ -102,9 +102,9 @@ Time-series skill demand analysis with additive measures.
 
 Priority role tracking with incremental updates using MERGE operations.
 
-![Priority Mart Schema](Projects/2_Data_Pipeline/Images/1_2_Priority_Mart.png)
+![Priority Mart Schema](Images/1_2_Priority_Mart.png)
 
-- **SQL Files:**
+- **SQL Files:
   - [`05_create_priority_mart.sql`](./05_create_priority_mart.sql) – Initial build of priority roles and jobs snapshot
   - [`06_update_priority_mart.sql`](./06_update_priority_mart.sql) – **Incremental update using MERGE** (upsert pattern)
 - **Purpose:** Track priority roles and job snapshots with incremental update capabilities
@@ -115,9 +115,9 @@ Priority role tracking with incremental updates using MERGE operations.
 
 Company hiring trends by role, location, and month.
 
-![Company Mart Schema](../../Resources/images/1_2_Company_Mart.png)
+![Company Mart Schema](Images/1_2_Company_Mart.png)
 
-- **SQL File:** [`07_create_company_mart.sql`](./07_create_company_mart.sql) – Builds company hiring trends mart (optional)
+- **SQL File： [`07_create_company_mart.sql`](./07_create_company_mart.sql) – Builds company hiring trends mart (optional)
 - **Purpose:** Company hiring trends analysis by role, location, and month
 - **Grain:** `company_id + job_title_short_id + location_id + month_start_date`
 - **Key Features:** Bridge tables for many-to-many relationships (company-location, job title hierarchies)
