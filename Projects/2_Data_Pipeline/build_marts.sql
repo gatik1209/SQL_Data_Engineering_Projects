@@ -6,3 +6,6 @@
 
 --STEP 2: LOAD DATA INTO THE DATA WAREHOUSE TABLES
 .read 02_load_schema_dw.sql
+
+--STEP 3: CREATE FLAT MART
+.read 03_create_flat_mart.sql
